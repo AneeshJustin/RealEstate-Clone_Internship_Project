@@ -1,49 +1,101 @@
-import { MapPin } from "lucide-react";
-import { areas, services } from "../../data/siteData.jsx";
-import { SectionTitle } from "../ui.jsx";
+import { ArrowUpRight } from "lucide-react";
+import { bentoServices } from "../../data/siteData.jsx";
+import DeviceShowcase from "../DeviceShowcase.jsx";
+import GlassSurface from "../GlassSurface.jsx";
+import { ScrollReveal } from "../ScrollReveal.jsx";
+import { DocumentGlass, KeyGlass, LocationGlass, VillaGlass } from "../IsometricIllustrations.jsx";
+
+const VILLA_GOLDEN_HOUR =
+  "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1400&q=85";
+
+const illustrations = {
+  villa: VillaGlass,
+  document: DocumentGlass,
+  key: KeyGlass,
+  location: LocationGlass,
+};
+
+function LearnMore({ href = "#contact" }) {
+  return (
+    <a href={href} className="btn-learn-more">
+      Learn More
+      <ArrowUpRight size={14} />
+    </a>
+  );
+}
+
+function BentoServiceCard({ service, index }) {
+  const Illustration = illustrations[service.illustration];
+
+  return (
+    <ScrollReveal className={service.span} delay={index * 0.07} y={28}>
+      <GlassSurface className="bento-card glass-bento-light h-full">
+        <div className="bento-card__float">
+          <Illustration className="bento-illustration" />
+        </div>
+        <div className="bento-card__content">
+          <span className="bento-card__tag">{service.tag}</span>
+          <h3 className="bento-card__title font-serif">{service.title}</h3>
+          <p className="bento-card__desc">{service.description}</p>
+          <LearnMore />
+        </div>
+      </GlassSurface>
+    </ScrollReveal>
+  );
+}
 
 export default function Services() {
   return (
-    <section id="services" className="section bg-(--section-tint)">
+    <section id="services" className="section-cinematic">
       <div className="mx-auto max-w-7xl px-5">
-        <SectionTitle kicker="Our Services" title={'Complete <span class="text-gradient">Real Estate</span> Solutions'}>
-          From buying your dream home to strategic investment advice, the page covers the core services buyers expect.
-        </SectionTitle>
-        <div className="grid gap-6 lg:grid-cols-2">
-          {services.map(({ icon: Icon, title, description, features }) => (
-            <div key={title} className="lux-card flex gap-5">
-              <div className="grid h-14 w-14 shrink-0 place-items-center rounded-xl border border-gold/20 bg-gold/10">
-                <Icon className="text-gold" />
-              </div>
-              <div>
-                <h3 className="font-serif text-2xl font-bold text-(--text)">{title}</h3>
-                <p className="mt-2 text-sm leading-7 text-(--muted)">{description}</p>
-                <div className="mt-5 grid gap-2 sm:grid-cols-2">
-                  {features.map((feature) => (
-                    <span key={feature} className="flex items-center gap-2 text-sm text-(--muted)">
-                      <span className="h-1.5 w-1.5 rounded-full bg-gold" />
-                      {feature}
-                    </span>
-                  ))}
-                </div>
+        <ScrollReveal className="mx-auto mb-12 max-w-2xl text-center">
+          <span className="luxury-kicker">Services & Featured Properties</span>
+          <h2 className="section-heading mt-3 font-serif text-4xl font-semibold tracking-tight md:text-5xl">
+            Everything you need to <span className="text-gold-bright">close with confidence</span>
+          </h2>
+        </ScrollReveal>
+
+        <DeviceShowcase>
+          <div className="light-panel">
+            <div className="light-panel__blob light-panel__blob--pink" aria-hidden />
+            <div className="light-panel__blob light-panel__blob--blue" aria-hidden />
+            <div className="light-panel__blob light-panel__blob--lavender" aria-hidden />
+
+            <div className="light-panel__inner">
+              <ScrollReveal className="mb-8 text-center" delay={0.05}>
+                <span className="luxury-kicker luxury-kicker--dark">Our Services</span>
+                <h3 className="mt-2 font-serif text-2xl font-semibold text-light-heading md:text-3xl">
+                  Premium advisory, beautifully organized
+                </h3>
+              </ScrollReveal>
+
+              <div className="bento-grid">
+                {bentoServices.map((service, index) => (
+                  <BentoServiceCard key={service.title} service={service} index={index} />
+                ))}
+
+                <ScrollReveal className="bento-card--villa" delay={0.28} y={28}>
+                  <GlassSurface className="bento-card bento-card--villa glass-bento-light h-full">
+                    <img
+                      src={VILLA_GOLDEN_HOUR}
+                      alt="Luxury home exterior with pool at golden hour"
+                      className="bento-card__photo"
+                      loading="lazy"
+                    />
+                    <div className="bento-card__photo-overlay">
+                      <span className="bento-card__tag">Featured</span>
+                      <h3 className="bento-card__title font-serif">Luxury Villa with Pool</h3>
+                      <p className="bento-card__desc">
+                        Warm golden-hour exteriors and resort-style living across Kerala&apos;s finest addresses.
+                      </p>
+                      <LearnMore href="#properties" />
+                    </div>
+                  </GlassSurface>
+                </ScrollReveal>
               </div>
             </div>
-          ))}
-        </div>
-        <div className="mt-16">
-          <h3 className="text-center font-serif text-4xl font-bold text-(--text)">
-            Areas We Serve in <span className="text-gradient">Trivandrum</span>
-          </h3>
-          <div className="mt-9 grid grid-cols-2 gap-3 md:grid-cols-4 lg:grid-cols-6">
-            {areas.map(([name, highlight]) => (
-              <div key={name} className="lux-card p-4 text-center">
-                <MapPin className="mx-auto mb-2 text-gold/80" size={18} />
-                <div className="font-serif text-lg font-bold text-(--text)">{name}</div>
-                <div className="text-xs text-(--muted-2)">{highlight}</div>
-              </div>
-            ))}
           </div>
-        </div>
+        </DeviceShowcase>
       </div>
     </section>
   );

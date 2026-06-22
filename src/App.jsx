@@ -16,9 +16,9 @@ export default function App() {
       <Header />
       <main className="relative z-10">
         <Hero />
-        <About />
         <Services />
         <Properties />
+        <About />
         <FAQ />
         <Contact />
       </main>

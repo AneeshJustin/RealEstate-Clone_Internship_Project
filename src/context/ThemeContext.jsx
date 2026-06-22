@@ -4,7 +4,7 @@ import { applyTheme, getStoredTheme, getSystemTheme, setStoredTheme } from "../u
 const ThemeContext = createContext(null);
 
 export function ThemeProvider({ children }) {
-  const [theme, setTheme] = useState(() => getStoredTheme() ?? getSystemTheme());
+  const [theme, setTheme] = useState(() => getStoredTheme() ?? "dark");
 
   useEffect(() => {
     applyTheme(theme);

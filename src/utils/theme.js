@@ -23,7 +23,7 @@ export function setStoredTheme(theme) {
 }
 
 export function initTheme() {
-  const initial = getStoredTheme() ?? getSystemTheme();
+  const initial = getStoredTheme() ?? "dark";
   applyTheme(initial);
   return initial;
 }

@@ -15,7 +15,44 @@ import {
 import { upload } from "../utils/assets";
 import { DEMO_CONTACT } from "./contactPlaceholders.js";
 
-export const navItems = ["Home", "About", "Services", "Properties", "FAQ", "Contact"];
+export const navItems = [
+  { label: "Home", id: "home", icon: "home" },
+  { label: "Services", id: "services", icon: "services" },
+  { label: "Listings", id: "properties", icon: "listings" },
+  { label: "About", id: "about", icon: "about" },
+  { label: "Contact", id: "contact", icon: "contact" },
+];
+
+export const bentoServices = [
+  {
+    title: "Property Valuation",
+    tag: "Valuation",
+    description: "Accurate market assessments backed by local data and comparable sales analysis.",
+    illustration: "villa",
+    span: "bento-card--valuation",
+  },
+  {
+    title: "Legal & Documentation",
+    tag: "Legal",
+    description: "Title verification, RERA compliance, and end-to-end paperwork handled by experts.",
+    illustration: "document",
+    span: "bento-card--legal",
+  },
+  {
+    title: "Mortgage Assistance",
+    tag: "Finance",
+    description: "Tailored home loan guidance with trusted banking partners across Kerala.",
+    illustration: "key",
+    span: "bento-card--mortgage",
+  },
+  {
+    title: "Site Visits",
+    tag: "Tours",
+    description: "Private tours of premium listings with dedicated advisors on your schedule.",
+    illustration: "location",
+    span: "bento-card--visits",
+  },
+];
 
 export const stats = [
   { icon: Award, value: "10+", label: "Years Experience" },

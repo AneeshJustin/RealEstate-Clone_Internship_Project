@@ -20,7 +20,7 @@ const serviceLinks = [
 
 export default function Footer() {
   return (
-    <footer className="relative z-10 border-t border-(--border) bg-(--surface)/70 px-5 backdrop-blur-xl">
+    <footer className="relative z-10 border-t border-white/8 bg-(--surface)/80 px-5 backdrop-blur-xl">
       <div className="mx-auto grid max-w-7xl gap-10 py-10 md:grid-cols-2 lg:grid-cols-12">
         <div className="lg:col-span-5">
           <div className="flex items-center gap-3">
@@ -28,12 +28,12 @@ export default function Footer() {
               <MapPin size={20} />
             </div>
             <div>
-              <div className="font-serif text-2xl font-extrabold leading-tight text-gradient">Real Estate World Kerala</div>
-              <div className="mt-1 text-xs font-semibold uppercase tracking-[0.22em] text-(--muted-2)">Premium property consultancy</div>
+              <div className="font-serif text-2xl font-semibold leading-tight text-gold-bright">Real Estate World Kerala</div>
+              <div className="mt-1 text-xs font-semibold uppercase tracking-[0.22em] text-tertiary">Premium property consultancy</div>
             </div>
           </div>
 
-          <p className="mt-4 max-w-md text-sm leading-7 text-(--muted)">
+          <p className="mt-4 max-w-md text-sm leading-7 text-secondary">
             Discover luxury apartments, villas, houses, and investment-grade land across Trivandrum. Fast shortlisting, verified listings, and
             buyer-first guidance.
           </p>
@@ -41,14 +41,14 @@ export default function Footer() {
           <div className="mt-5 flex flex-wrap items-center gap-3">
             <a
               href={`tel:${DEMO_CONTACT.phoneTelHref}`}
-              className="inline-flex items-center gap-2 rounded-full border border-(--border) bg-(--surface-2) px-4 py-2 text-sm font-semibold text-(--text) transition hover:border-gold/30"
+              className="inline-flex items-center gap-2 rounded-full border border-white/12 bg-white/6 px-4 py-2 text-sm font-semibold text-body transition hover:border-gold/30"
             >
               <Phone size={16} className="text-gold" />
               {DEMO_CONTACT.phoneLabel}
             </a>
             <a
               href={`mailto:${DEMO_CONTACT.email}`}
-              className="inline-flex items-center gap-2 rounded-full border border-(--border) bg-(--surface-2) px-4 py-2 text-sm font-semibold text-(--text) transition hover:border-gold/30"
+              className="inline-flex items-center gap-2 rounded-full border border-white/12 bg-white/6 px-4 py-2 text-sm font-semibold text-body transition hover:border-gold/30"
             >
               <Mail size={16} className="text-gold" />
               Email us
@@ -82,13 +82,13 @@ export default function Footer() {
 
         <div className="grid gap-10 sm:grid-cols-2 lg:col-span-7 lg:grid-cols-3">
           <div>
-            <div className="text-xs font-bold uppercase tracking-[0.22em] text-(--muted-2)">Quick links</div>
+            <div className="text-xs font-bold uppercase tracking-[0.22em] text-tertiary">Quick links</div>
             <ul className="mt-4 space-y-3">
               {quickLinks.map((item) => (
                 <li key={item.label}>
                   <a
                     href={item.href}
-                    className="text-sm font-semibold text-(--muted) transition hover:text-gold"
+                    className="text-sm font-semibold text-secondary transition hover:text-gold"
                   >
                     {item.label}
                   </a>
@@ -98,13 +98,13 @@ export default function Footer() {
           </div>
 
           <div>
-            <div className="text-xs font-bold uppercase tracking-[0.22em] text-(--muted-2)">Services</div>
+            <div className="text-xs font-bold uppercase tracking-[0.22em] text-tertiary">Services</div>
             <ul className="mt-4 space-y-3">
               {serviceLinks.map((item) => (
                 <li key={item.label}>
                   <a
                     href={item.href}
-                    className="text-sm font-semibold text-(--muted) transition hover:text-gold"
+                    className="text-sm font-semibold text-secondary transition hover:text-gold"
                   >
                     {item.label}
                   </a>
@@ -114,8 +114,8 @@ export default function Footer() {
           </div>
 
           <div>
-            <div className="text-xs font-bold uppercase tracking-[0.22em] text-(--muted-2)">Newsletter</div>
-            <p className="mt-4 text-sm leading-7 text-(--muted)">
+            <div className="text-xs font-bold uppercase tracking-[0.22em] text-tertiary">Newsletter</div>
+            <p className="mt-4 text-sm leading-7 text-secondary">
               Get new listings and market insights. No spam — unsubscribe anytime.
             </p>
             <form
@@ -129,13 +129,13 @@ export default function Footer() {
                 Subscribe
               </button>
             </form>
-            <p className="mt-3 text-xs text-(--muted-2)">By subscribing you agree to receive updates.</p>
+            <p className="mt-3 text-xs text-tertiary">By subscribing you agree to receive updates.</p>
           </div>
         </div>
       </div>
 
-      <div className="border-t border-(--border)">
-        <div className="mx-auto flex max-w-7xl flex-col gap-3 py-5 text-center text-xs text-(--muted-2) sm:flex-row sm:items-center sm:justify-between sm:text-left">
+      <div className="border-t border-white/10">
+        <div className="mx-auto flex max-w-7xl flex-col gap-3 py-5 text-center text-xs text-tertiary sm:flex-row sm:items-center sm:justify-between sm:text-left">
           <p>© {new Date().getFullYear()} Real Estate World Kerala. All rights reserved.</p>
           <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 sm:justify-end">
             <a className="font-semibold transition hover:text-gold" href="#">

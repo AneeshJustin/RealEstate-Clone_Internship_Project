@@ -1,62 +1,120 @@
-import { MessageCircle } from "lucide-react";
+import { ArrowUpRight, CalendarClock, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
 import { DEMO_CONTACT } from "../../data/contactPlaceholders.js";
-import { contactItems } from "../../data/siteData.jsx";
-import { Button, SectionTitle } from "../ui.jsx";
+import GlassSurface from "../GlassSurface.jsx";
+import { ScrollReveal, SectionTitle } from "../ui.jsx";
+
+const contactChannels = [
+  {
+    icon: Phone,
+    label: "Call us",
+    value: DEMO_CONTACT.phoneLabel,
+    href: `tel:${DEMO_CONTACT.phoneTelHref}`,
+  },
+  {
+    icon: Mail,
+    label: "Email",
+    value: DEMO_CONTACT.email,
+    href: `mailto:${DEMO_CONTACT.email}`,
+  },
+  {
+    icon: CalendarClock,
+    label: "Hours",
+    value: "Mon–Sat, 9 AM – 7 PM",
+  },
+  {
+    icon: MapPin,
+    label: "Office",
+    value: "Trivandrum, Kerala",
+  },
+];
 
 export default function Contact() {
   return (
-    <section id="contact" className="section">
-      <div className="mx-auto max-w-7xl px-5">
-        <SectionTitle kicker="Contact Us" title={'Find Your Dream Property in <span class="text-gradient">Trivandrum</span>'}>
-          Land for sale near Vizhinjam Seaport | House for sale in Karamana | Premium flats in Kowdiar, Pattom, Technopark.
+    <section id="contact" className="section section--cinematic">
+      <div className="mx-auto max-w-5xl px-5">
+        <SectionTitle kicker="Contact" title={'Let&apos;s find your <span class="text-gold-bright">perfect property</span>'}>
+          Speak with our advisors — we respond within one business day.
         </SectionTitle>
-        <div className="grid gap-8 lg:grid-cols-3">
-          <div className="space-y-4">
-            {contactItems.map(({ icon: Icon, title, text }) => (
-              <div key={title} className="lux-card flex items-start gap-4 p-5">
-                <div className="grid h-10 w-10 shrink-0 place-items-center rounded-lg border border-gold/20 bg-gold/10">
-                  <Icon size={18} className="text-gold" />
-                </div>
-                <div>
-                  <h3 className="font-serif text-lg font-bold text-(--text)">{title}</h3>
-                  <p className="mt-1 text-sm text-(--muted-2)">{text}</p>
-                </div>
+
+        <div className="contact-layout">
+          <ScrollReveal>
+            <GlassSurface className="contact-panel">
+              <h3 className="contact-panel__title font-serif">Get in touch</h3>
+              <p className="contact-panel__lead">
+                Phone, WhatsApp, or the form — whichever is easiest for you.
+              </p>
+
+              <ul className="contact-channels">
+                {contactChannels.map(({ icon: Icon, label, value, href }) => (
+                  <li key={label}>
+                    {href ? (
+                      <a href={href} className="contact-channel">
+                        <span className="contact-channel__icon">
+                          <Icon size={17} />
+                        </span>
+                        <span>
+                          <span className="contact-channel__label">{label}</span>
+                          <span className="contact-channel__value">{value}</span>
+                        </span>
+                      </a>
+                    ) : (
+                      <div className="contact-channel">
+                        <span className="contact-channel__icon">
+                          <Icon size={17} />
+                        </span>
+                        <span>
+                          <span className="contact-channel__label">{label}</span>
+                          <span className="contact-channel__value">{value}</span>
+                        </span>
+                      </div>
+                    )}
+                  </li>
+                ))}
+              </ul>
+
+              <a href={`https://wa.me/${DEMO_CONTACT.whatsAppDigits}`} className="btn-pill btn-pill--solid contact-panel__whatsapp">
+                <MessageCircle size={16} />
+                Chat on WhatsApp
+              </a>
+            </GlassSurface>
+          </ScrollReveal>
+
+          <ScrollReveal delay={0.08}>
+            <GlassSurface as="form" className="contact-form" onSubmit={(e) => e.preventDefault()}>
+              <h3 className="contact-form__title font-serif">Send a message</h3>
+              <div className="contact-form__fields">
+                <input className="field" placeholder="Your name" required />
+                <input className="field" type="tel" placeholder="Phone number" required />
+                <input className="field" type="email" placeholder="Email address" />
+                <select className="field" defaultValue="">
+                  <option value="" disabled>
+                    Property interest
+                  </option>
+                  <option>Villa / House</option>
+                  <option>Apartment</option>
+                  <option>Land / Plot</option>
+                  <option>Not sure yet</option>
+                </select>
+                <textarea className="field contact-form__message" placeholder="What are you looking for?" rows={4} />
               </div>
-            ))}
-            <a href={`https://wa.me/${DEMO_CONTACT.whatsAppDigits}`} className="btn btn-primary w-full">
-              <MessageCircle size={18} />
-              Quick WhatsApp Chat
-            </a>
-          </div>
-          <form className="lux-card space-y-4 lg:col-span-2" onSubmit={(event) => event.preventDefault()}>
-            <h3 className="font-serif text-2xl font-bold text-(--text)">Send us a Message</h3>
-            <div className="grid gap-4 md:grid-cols-2">
-              <input className="field" placeholder="Full name" />
-              <input className="field" placeholder="Phone number" />
-              <input className="field" placeholder="Email address" />
-              <select className="field">
-                <option>Property type</option>
-                <option>Residential House</option>
-                <option>Villa</option>
-                <option>Apartment</option>
-                <option>Land / Plot</option>
-              </select>
-            </div>
-            <input className="field" placeholder="Budget range, e.g. Rs 50 Lakhs - Rs 1 Crore" />
-            <textarea className="field min-h-32" placeholder="Tell us about your property requirements..." />
-            <Button className="w-full justify-center">Send Message</Button>
-          </form>
+              <button type="submit" className="btn-pill btn-pill--solid contact-form__submit">
+                Send message
+                <ArrowUpRight size={15} />
+              </button>
+            </GlassSurface>
+          </ScrollReveal>
         </div>
-        <div className="lux-card mt-10 p-5">
-          <div className="h-80 overflow-hidden rounded-xl border border-(--border)">
+
+        <ScrollReveal delay={0.12}>
+          <div className="contact-map">
             <iframe
               src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d125718.43863435812!2d76.8344!3d8.5241!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3b05bbb805bbcd47%3A0x15439fab5c5c81cb!2sThiruvananthapuram%2C%20Kerala!5e0!3m2!1sen!2sin!4v1699000000000!5m2!1sen!2sin"
-              title="Real Estate World Kerala Office Location"
-              className="h-full w-full"
+              title="Office location map"
               loading="lazy"
+              referrerPolicy="no-referrer-when-downgrade"
             />
           </div>
-        </div>
+        </ScrollReveal>
       </div>
     </section>
   );

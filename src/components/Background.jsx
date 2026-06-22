@@ -1,6 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
-import { motion, useMotionTemplate, useMotionValue, useSpring } from "framer-motion";
-import { useTheme } from "../context/ThemeContext.jsx";
+import { motion, useMotionTemplate, useMotionValue, useScroll, useSpring, useTransform } from "framer-motion";
 
 function usePrefersReducedMotion() {
   const [reduced, setReduced] = useState(false);
@@ -18,36 +17,37 @@ function usePrefersReducedMotion() {
 }
 
 export default function Background() {
-  const { isDark } = useTheme();
   const reduced = usePrefersReducedMotion();
+  const { scrollY } = useScroll();
 
-  const x = useMotionValue(0);
-  const y = useMotionValue(0);
-  const sx = useSpring(x, { stiffness: 50, damping: 18, mass: 0.6 });
-  const sy = useSpring(y, { stiffness: 50, damping: 18, mass: 0.6 });
+  const pointerX = useMotionValue(0);
+  const pointerY = useMotionValue(0);
+  const sx = useSpring(pointerX, { stiffness: 40, damping: 20, mass: 0.7 });
+  const sy = useSpring(pointerY, { stiffness: 40, damping: 20, mass: 0.7 });
+
+  const scrollYShift = useTransform(scrollY, [0, 1400], [0, 160]);
+  const scrollXShift = useTransform(scrollY, [0, 1400], [0, -50]);
+  const rimOpacity = useTransform(scrollY, [0, 500], [0.8, 1]);
 
   useEffect(() => {
     if (reduced) return;
 
     const onMove = (e) => {
-      const nx = (e.clientX / window.innerWidth - 0.5) * 28;
-      const ny = (e.clientY / window.innerHeight - 0.5) * 28;
-      x.set(nx);
-      y.set(ny);
+      pointerX.set((e.clientX / window.innerWidth - 0.5) * 18);
+      pointerY.set((e.clientY / window.innerHeight - 0.5) * 18);
     };
 
     window.addEventListener("pointermove", onMove, { passive: true });
     return () => window.removeEventListener("pointermove", onMove);
-  }, [reduced, x, y]);
+  }, [reduced, pointerX, pointerY]);
 
-  const orbA = useMotionTemplate`translate3d(${sx}px, ${sy}px, 0)`;
-  const orbB = useMotionTemplate`translate3d(${-sx}px, ${sy}px, 0)`;
-  const orbC = useMotionTemplate`translate3d(${sx}px, ${-sy}px, 0)`;
+  const rimTransform = useMotionTemplate`translate3d(${scrollXShift}px, ${scrollYShift}px, 0)`;
+  const goldTransform = useMotionTemplate`translate3d(calc(${sx}px + ${scrollXShift}px), calc(${sy}px + ${scrollYShift}px), 0)`;
 
   const variant = useMemo(
     () => ({
       initial: { opacity: 0 },
-      animate: { opacity: 1, transition: { duration: 0.6 } },
+      animate: { opacity: 1, transition: { duration: 0.8 } },
     }),
     []
   );
@@ -55,28 +55,19 @@ export default function Background() {
   return (
     <div className="site-bg" aria-hidden="true">
       <div className="site-bg__base" />
-
-      {/* Blur orbs */}
+      <div className="site-bg__marble" />
       <motion.div
         {...variant}
-        className="site-bg__orb site-bg__orb--a"
-        style={{ transform: reduced ? undefined : orbA }}
+        className="site-bg__rim-glow"
+        style={reduced ? undefined : { transform: rimTransform, opacity: rimOpacity }}
       />
       <motion.div
         {...variant}
-        className="site-bg__orb site-bg__orb--b"
-        style={{ transform: reduced ? undefined : orbB }}
+        className="site-bg__orb site-bg__orb--gold"
+        style={reduced ? undefined : { transform: goldTransform }}
       />
-      <motion.div
-        {...variant}
-        className="site-bg__orb site-bg__orb--c"
-        style={{ transform: reduced ? undefined : orbC }}
-      />
-
-      {/* Subtle premium grain + vignette */}
-      <div className={`site-bg__vignette ${isDark ? "site-bg__vignette--dark" : "site-bg__vignette--light"}`} />
+      <div className="site-bg__curtain" />
       <div className="site-bg__noise" />
     </div>
   );
 }
-
